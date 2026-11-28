@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="photon_mcp"
-version="0.2.4"
+version="0.2.5"
 displayName="Photon MCP"
 authors="Photon MCP contributors"
 description='''Live MCP tools for the in-game Photon effect editor.'''
@@ -36,6 +36,6 @@ side="CLIENT"
 [[dependencies.photon_mcp]]
 modId="ldlib2"
 type="required"
-versionRange="[2.2.46.a]"
+versionRange="[2.2.48]"
 ordering="AFTER"
 side="CLIENT"
