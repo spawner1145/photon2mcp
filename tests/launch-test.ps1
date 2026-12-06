@@ -1,10 +1,10 @@
 param(
-    [string]$GameDir = 'D:\game\.minecraft\versions\1.21.1-NeoForge_21.1.252',
+    [string]$GameDir = 'D:\game\.minecraft\versions\1.21.1-NeoForge_21.1.268',
     [string]$JavaHome = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot',
     [string]$WorldDir,
     [int]$Port = 8766,
-    [string]$PhotonVersion = '2.2.8',
-    [string]$LDLibVersion = '2.2.42',
+    [string]$PhotonVersion = '2.2.12',
+    [string]$LDLibVersion = '2.2.49',
     [string]$ModsDir
 )
 
@@ -17,11 +17,16 @@ $instanceName = Split-Path $GameDir -Leaf
 $minecraftDir = Split-Path (Split-Path $GameDir -Parent) -Parent
 $metadata = Get-Content -Raw -LiteralPath (Join-Path $GameDir "$instanceName.json") | ConvertFrom-Json
 New-Item -ItemType Directory -Force -Path $qaDir, $natives, "$testDir\mods", "$testDir\config" | Out-Null
-$modJar = Join-Path $project 'build\libs\photon-mcp-neoforge-1.21.1-0.2.1.jar'
+$modJar = Join-Path $project 'build\libs\photon-mcp-neoforge-1.21.1-0.2.6.jar'
 if (-not $ModsDir) { $ModsDir = Join-Path $GameDir 'mods' }
+function Find-TestMod([string]$Suffix) {
+    $matches = @(Get-ChildItem -LiteralPath $ModsDir -File | Where-Object { $_.Name.EndsWith($Suffix, [StringComparison]::Ordinal) })
+    if ($matches.Count -ne 1) { throw "Expected exactly one *$Suffix in $ModsDir; found $($matches.Count)" }
+    $matches[0].FullName
+}
 $testMods = @(
-    (Join-Path $ModsDir "photon-neoforge-1.21.1-$PhotonVersion-all.jar"),
-    (Join-Path $ModsDir "ldlib2-neoforge-1.21.1-$LDLibVersion-all.jar"),
+    (Find-TestMod "photon-neoforge-1.21.1-$PhotonVersion-all.jar"),
+    (Find-TestMod "ldlib2-neoforge-1.21.1-$LDLibVersion-all.jar"),
     $modJar
 )
 foreach ($testMod in $testMods) {
@@ -34,7 +39,7 @@ if ($previousMods.Count) {
     New-Item -ItemType Directory -Path $backupDir | Out-Null
     $previousMods | Move-Item -Destination $backupDir
 }
-$testMods | Copy-Item -Destination "$testDir\mods"
+Copy-Item -LiteralPath $testMods -Destination "$testDir\mods"
 @{host = '127.0.0.1'; port = $Port} | ConvertTo-Json | Set-Content -LiteralPath "$testDir\config\photon-mcp.json" -Encoding utf8NoBOM
 'renderDistance:4', 'simulationDistance:5', 'maxFps:60', 'pauseOnLostFocus:false', 'guiScale:2' | Set-Content -LiteralPath "$testDir\options.txt" -Encoding utf8NoBOM
 
@@ -96,7 +101,7 @@ foreach ($argument in $metadata.arguments.jvm) {
 $arguments += @($metadata.mainClass, '--username', 'PhotonMcpTest', '--version', $instanceName, '--gameDir', $testDir,
     '--assetsDir', "$minecraftDir\assets", '--assetIndex', $metadata.assetIndex.id,
     '--uuid', 'f4bdb3fced27346192cf60aa0b0b3141', '--accessToken', '0', '--userType', 'legacy', '--versionType', 'release',
-    '--width', '1600', '--height', '900', '--fml.neoForgeVersion', '21.1.252', '--fml.fmlVersion', '4.0.44',
+    '--width', '1600', '--height', '900', '--fml.neoForgeVersion', '21.1.268', '--fml.fmlVersion', '4.0.45',
     '--fml.mcVersion', '1.21.1', '--fml.neoFormVersion', '20240808.144430', '--launchTarget', 'forgeclient')
 if (Test-Path -LiteralPath "$testDir\saves\Photon MCP Integration Test\level.dat") {
     $arguments += @('--quickPlaySingleplayer', 'Photon MCP Integration Test')

@@ -1,25 +1,25 @@
-# Photon MCP 0.2.5 — NeoForge 1.21.1
+# Photon MCP 0.2.6 — NeoForge 1.21.1
 
 独立的客户端附加模组，让外部 MCP Agent 在游戏内 Photon Editor 中实时创建和修改特效。没有修改 Photon / LDLib2 原始源码，也不需要替换原模组。
 
 0.2 增加了通用 Groovy/JVM 代码执行、真实 API 反射查询、安装类目录、原生编辑器动作和 FXPack 管理。**39 个专用工具不是能力白名单**：其余 Photon / LDLib / KilaGraph 能力可以通过代码入口访问。完整覆盖说明和未逐项验证的边界见 `COVERAGE.md`，不要把“API 可调用”理解为“每一个 GUI 操作都已经独立测试过”。
 
-## 支持的环境
+## 构建与验证环境
 
-- Minecraft **1.21.1** / NeoForge **21.1.252** / Java **21**。
-- Photon **2.2.11.a**（官方版），使用 `photon-neoforge-1.21.1-2.2.11.a-all.jar`，允许文件名前有显示名称前缀。
-- LDLib2 **2.2.48**，使用 `ldlib2-neoforge-1.21.1-2.2.48-all.jar`。
-- 这版依据工作区源码和游戏中实际安装的 JAR 实现；元数据锁定了 Photon / LDLib2 的兼容区间，升级后需要重新验证 API / Mixin。
+- Minecraft **1.21.1** / NeoForge **21.1.268** / Java **21**。
+- Photon **2.2.12**（官方版），使用 `photon-neoforge-1.21.1-2.2.12-all.jar`，允许文件名前有显示名称前缀。
+- LDLib2 **2.2.49**，使用 `ldlib2-neoforge-1.21.1-2.2.49-all.jar`。
+- MCP 仍要求安装 NeoForge 和 LDLib2，但不限制两者的运行时版本；Minecraft 和 Photon 的版本要求不变。Photon 自身声明的依赖要求仍然有效。其他组合未验证，升级后请重新验证 API / Mixin。
 
 本目录从 `PhotonMCP-26.2` 独立复制并迁移，原版本保持不变。目录名 `PhotonMCP-1.21` 对应的实际游戏版本是 **1.21.1**，不包含对 1.21.0 的兼容承诺。迁移内容和验证记录见 `MIGRATION.md`。
 
 ## 安装和游戏内使用
 
-编译好的文件：`build/libs/photon-mcp-neoforge-1.21.1-0.2.5.jar`。升级时移走旧版 Photon MCP JAR，不能同时安装两个版本。`installMod` 会先检查游戏已关闭，再备份已有 1.21.1 MCP JAR 到 `build/install-backups/` 并替换。
+编译好的文件：`build/libs/photon-mcp-neoforge-1.21.1-0.2.6.jar`。升级时移走旧版 Photon MCP JAR，不能同时安装两个版本。`installMod` 会先检查游戏已关闭，再备份已有 1.21.1 MCP JAR 到 `build/install-backups/` 并替换。
 
-0.2.5 适配 LDLib2 2.2.48，Photon 保持已发布的 2.2.11.a；未发布的景深改动不在此版中。0.2.3 的时间轴分段、Drain／Seam、生命周期循环及独立窗口支持见 `UPGRADE-2.2.11.md`；0.2.2 的碰撞资源迁移和地形深度兼容说明保留在 `UPGRADE-2.2.9.md`。游戏内用 `photon_get_compatibility` 查询实际运行的库与节点能力，用 `photon_timeline_sections` 控制分段。
+0.2.6 同步 Photon 2.2.12 和 LDLib2 2.2.49。首次用新版打开或保存重要旧项目之前请先备份；Photon 自带项目格式迁移，本次不会批量转换素材。此前时间轴分段、Drain／Seam、生命周期循环及独立窗口支持见 `UPGRADE-2.2.11.md`，碰撞资源迁移和地形深度兼容说明见 `UPGRADE-2.2.9.md`。游戏内用 `photon_get_compatibility` 查询实际运行的库与节点能力，用 `photon_timeline_sections` 控制分段。
 
-安装位置：`D:\game\.minecraft\versions\1.21.1-NeoForge_21.1.252\mods`。保留原来的 Photon 和 LDLib2 JAR。
+安装位置：`D:\game\.minecraft\versions\1.21.1-NeoForge_21.1.268\mods`。保留原来的 Photon 和 LDLib2 JAR。
 
 重启游戏，进入单人世界，用 `/photon_editor` 打开编辑器。顶部会变为：
 
@@ -199,7 +199,7 @@ $env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot'
 .\gradlew.bat build
 ```
 
-默认从 `gradle.properties` 中的游戏目录获取 Photon / LDLib2 JAR，也可传 `-PgameDir=...`。依赖文件名由 `photon_version` / `ldlib2_version` 决定，默认版本为 2.2.8 / 2.2.42。仍使用 LDLib2 2.2.41 时传 `'-Pldlib2_version=2.2.41'`，并确保对应 JAR 位于目标目录。构建不会把依赖模组打包进本模组。
+默认从 `gradle.properties` 中的游戏目录获取 Photon / LDLib2 JAR，也可传 `-PgameDir=...`。依赖文件名由 `photon_version` / `ldlib2_version` 决定，当前为 2.2.12 / 2.2.49。构建不会把依赖模组打包进本模组。
 
 ### 本机构建与安装脚本
 

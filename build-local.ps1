@@ -1,6 +1,6 @@
 param(
     [string]$JavaHome = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot',
-    [string]$GameDir = 'D:\game\.minecraft\versions\1.21.1-NeoForge_21.1.252',
+    [string]$GameDir = 'D:\game\.minecraft\versions\1.21.1-NeoForge_21.1.268',
     [switch]$Test,
     [switch]$Install,
     [switch]$Offline

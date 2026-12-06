@@ -9,7 +9,7 @@
         "group": "Mod Development - photon-mcp-1.21",
         "order": 0
       },
-      "projectName": "photon-mcp-1.21",
+      "projectName": "photon-mcp-1.21-PhotonMCP-1.21",
       "mainClass": "net.neoforged.devlaunch.Main",
       "args": [
         "@D:\\code\\photon mcp\\PhotonMCP-1.21\\build\\moddev\\clientRunProgramArgs.txt"

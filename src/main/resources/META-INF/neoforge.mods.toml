@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="photon_mcp"
-version="0.2.5"
+version="0.2.6"
 displayName="Photon MCP"
 authors="Photon MCP contributors"
 description='''Live MCP tools for the in-game Photon effect editor.'''
@@ -15,7 +15,6 @@ config="photon_mcp.mixins.json"
 [[dependencies.photon_mcp]]
 modId="neoforge"
 type="required"
-versionRange="[21.1.252,21.2)"
 ordering="NONE"
 side="CLIENT"
 
@@ -29,13 +28,12 @@ side="CLIENT"
 [[dependencies.photon_mcp]]
 modId="photon"
 type="required"
-versionRange="[2.2.11.a]"
+versionRange="[2.2.12]"
 ordering="AFTER"
 side="CLIENT"
 
 [[dependencies.photon_mcp]]
 modId="ldlib2"
 type="required"
-versionRange="[2.2.48]"
 ordering="AFTER"
 side="CLIENT"
