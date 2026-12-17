@@ -3,7 +3,7 @@ param(
     [string]$JavaHome = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot',
     [string]$WorldDir,
     [int]$Port = 8766,
-    [string]$PhotonVersion = '2.2.12',
+    [string]$PhotonVersion = '2.2.13',
     [string]$LDLibVersion = '2.2.49',
     [string]$ModsDir
 )
@@ -17,7 +17,7 @@ $instanceName = Split-Path $GameDir -Leaf
 $minecraftDir = Split-Path (Split-Path $GameDir -Parent) -Parent
 $metadata = Get-Content -Raw -LiteralPath (Join-Path $GameDir "$instanceName.json") | ConvertFrom-Json
 New-Item -ItemType Directory -Force -Path $qaDir, $natives, "$testDir\mods", "$testDir\config" | Out-Null
-$modJar = Join-Path $project 'build\libs\photon-mcp-neoforge-1.21.1-0.2.6.jar'
+$modJar = Join-Path $project 'build\libs\photon-mcp-neoforge-1.21.1-0.2.7.jar'
 if (-not $ModsDir) { $ModsDir = Join-Path $GameDir 'mods' }
 function Find-TestMod([string]$Suffix) {
     $matches = @(Get-ChildItem -LiteralPath $ModsDir -File | Where-Object { $_.Name.EndsWith($Suffix, [StringComparison]::Ordinal) })
