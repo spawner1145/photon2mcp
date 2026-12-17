@@ -1,4 +1,4 @@
-# Photon MCP 0.2.6 — NeoForge 1.21.1
+# Photon MCP 0.2.7 — NeoForge 1.21.1
 
 独立的客户端附加模组，让外部 MCP Agent 在游戏内 Photon Editor 中实时创建和修改特效。没有修改 Photon / LDLib2 原始源码，也不需要替换原模组。
 
@@ -7,7 +7,7 @@
 ## 构建与验证环境
 
 - Minecraft **1.21.1** / NeoForge **21.1.268** / Java **21**。
-- Photon **2.2.12**（官方版），使用 `photon-neoforge-1.21.1-2.2.12-all.jar`，允许文件名前有显示名称前缀。
+- Photon **2.2.13**（官方版），使用 `photon-neoforge-1.21.1-2.2.13-all.jar`，允许文件名前有显示名称前缀。
 - LDLib2 **2.2.49**，使用 `ldlib2-neoforge-1.21.1-2.2.49-all.jar`。
 - MCP 仍要求安装 NeoForge 和 LDLib2，但不限制两者的运行时版本；Minecraft 和 Photon 的版本要求不变。Photon 自身声明的依赖要求仍然有效。其他组合未验证，升级后请重新验证 API / Mixin。
 
@@ -15,9 +15,9 @@
 
 ## 安装和游戏内使用
 
-编译好的文件：`build/libs/photon-mcp-neoforge-1.21.1-0.2.6.jar`。升级时移走旧版 Photon MCP JAR，不能同时安装两个版本。`installMod` 会先检查游戏已关闭，再备份已有 1.21.1 MCP JAR 到 `build/install-backups/` 并替换。
+编译好的文件：`build/libs/photon-mcp-neoforge-1.21.1-0.2.7.jar`。升级时移走旧版 Photon MCP JAR，不能同时安装两个版本。`installMod` 会先检查游戏已关闭，再备份已有 1.21.1 MCP JAR 到 `build/install-backups/` 并替换。
 
-0.2.6 同步 Photon 2.2.12 和 LDLib2 2.2.49。首次用新版打开或保存重要旧项目之前请先备份；Photon 自带项目格式迁移，本次不会批量转换素材。此前时间轴分段、Drain／Seam、生命周期循环及独立窗口支持见 `UPGRADE-2.2.11.md`，碰撞资源迁移和地形深度兼容说明见 `UPGRADE-2.2.9.md`。游戏内用 `photon_get_compatibility` 查询实际运行的库与节点能力，用 `photon_timeline_sections` 控制分段。
+0.2.7 适配 Photon 2.2.13 和 LDLib2 2.2.49。Photon 2.2.13 新增 Trail 与 AraTrail 的 `maxLength`、`lengthFade`，这些字段可通过对象 schema 查询并使用普通 JSON/NBT patch 编辑。首次用新版打开或保存重要旧项目之前请先备份；Photon 自带项目格式迁移，本次不会批量转换素材。升级记录见 `UPGRADE-2.2.13.md`。此前时间轴分段、Drain／Seam、生命周期循环及独立窗口支持见 `UPGRADE-2.2.11.md`，碰撞资源迁移和地形深度兼容说明见 `UPGRADE-2.2.9.md`。游戏内用 `photon_get_compatibility` 查询实际运行的库与节点能力，用 `photon_timeline_sections` 控制分段。
 
 安装位置：`D:\game\.minecraft\versions\1.21.1-NeoForge_21.1.268\mods`。保留原来的 Photon 和 LDLib2 JAR。
 
@@ -199,7 +199,7 @@ $env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot'
 .\gradlew.bat build
 ```
 
-默认从 `gradle.properties` 中的游戏目录获取 Photon / LDLib2 JAR，也可传 `-PgameDir=...`。依赖文件名由 `photon_version` / `ldlib2_version` 决定，当前为 2.2.12 / 2.2.49。构建不会把依赖模组打包进本模组。
+默认从 `gradle.properties` 中的游戏目录获取 Photon / LDLib2 JAR，也可传 `-PgameDir=...`。依赖文件名由 `photon_version` / `ldlib2_version` 决定，当前为 2.2.13 / 2.2.49。构建不会把依赖模组打包进本模组。
 
 ### 本机构建与安装脚本
 
